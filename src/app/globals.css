@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-primary: #00D28F;
+  --font-geist-sans: "Geist Sans", sans-serif;
+  
+  /* Force Tailwind v4 to respect the .dark class on <html> */
+  --variant-dark: &:where(.dark, .dark *);
+}
+
+/* Senior UI Palette: Zinc-based Dark Mode */
+:root {
+  --background: #ffffff;
+  --foreground: #09090b; /* Zinc 950 */
+  --card-bg: #ffffff;
+  --section-bg: #f8fafc; /* Slate 50 */
+  --text-primary: #09090b;
+  --text-secondary: #52525b; /* Zinc 600 */
+  --text-muted: #71717a; /* Zinc 500 */
+  --border: #e4e4e7; /* Zinc 200 */
+}
+
+.dark {
+  --background: #09090b; /* Zinc 950 - Deep black-ish */
+  --foreground: #fafafa; /* Zinc 50 */
+  --card-bg: #18181b; /* Zinc 900 - Elevate cards from bg */
+  --section-bg: #0c0c0e; /* Slightly lighter than bg for sections */
+  --text-primary: #ffffff;
+  --text-secondary: #a1a1aa; /* Zinc 400 - Perfect for body */
+  --text-muted: #71717a; /* Zinc 500 - Deeply muted */
+  --border: rgba(255, 255, 255, 0.08);
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.4s cubic-bezier(0.4, 0, 0.2, 1), color 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #00D28F;
+  border-radius: 10px;
+}
